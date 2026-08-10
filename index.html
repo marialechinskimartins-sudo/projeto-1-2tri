@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conectados & Seguros | Portal de Apoio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-shield-heart"></i>
+            <span>ApoioEstudantil</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#escuta">Portal de Escuta</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#referencias">Referências</a></li>
+            </ul>
+        </nav>
+        <div class="acessibilidade">
+            <button id="btn-fonte" title="Aumentar Fonte"><i class="fa-solid fa-font"></i> +</button>
+            <button id="btn-tema" title="Alternar Tema"><i class="fa-solid fa-moon"></i></button>
+        </div>
+    </header>
+
+    <main>
+        <section id="inicio" class="hero">
+            <div class="hero-content">
+                <h1>Bem-vindo ao Portal de Apoio ao Estudante</h1>
+                <p class="boas-vindas">
+                    Aqui você encontrará informações, orientações e apoio sobre situações vivenciadas no ambiente digital e escolar. Você não está sozinho!
+                </p>
+                <a href="#escuta" class="btn-principal">Preciso desabafar</a>
+            </div>
+            <div class="hero-img">
+                <i class="fa-solid fa-user-shield hero-icon"></i>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="escuta" class="secao">
+            <h2><i class="fa-solid fa-comments"></i> Portal de Escuta</h2>
+            <p>Este é um espaço seguro e simulação anônima para expressar o que você está sentindo.</p>
+            
+            <div class="card-escuta">
+                <form id="form-escuta">
+                    <label for="desabafo">Escreva aqui o seu desabafo ou dúvida:</label>
+                    <textarea id="desabafo" rows="5" placeholder="Sinta-se à vontade para escrever..." required></textarea>
+                    <button type="submit" class="btn-enviar">Enviar Desabafo (Simulação)</button>
+                </form>
+
+                <div id="mensagem-resposta" class="mensagem-oculta"></div>
+            </div>
+
+            <div class="orientacoes-container">
+                <h3><i class="fa-solid fa-hand-holding-heart"></i> Precisa de ajuda real?</h3>
+                <p>Se você ou alguém que você conhece está passando por bullying, cyberbullying ou momentos difíceis, procure um adulto de confiança:</p>
+                <ul>
+                    <li><i class="fa-solid fa-check-circle"></i> Orientadores pedagógicos ou professores da escola.</li>
+                    <li><i class="fa-solid fa-check-circle"></i> Direção e equipe escolar.</li>
+                    <li><i class="fa-solid fa-check-circle"></i> Seus pais ou responsáveis.</li>
+                    <li><i class="fa-solid fa-check-circle"></i> Central de Ajuda da Internet Segura / CVV (Ligue 188).</li>
+                </ul>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="quiz" class="secao">
+            <h2><i class="fa-solid fa-lightbulb"></i> Quiz Interativo: Segurança & Respeito Digital</h2>
+            <div id="quiz-container" class="quiz-box">
+                </div>
+            <div id="quiz-resultado" class="resultado-oculto"></div>
+        </section>
+
+        <hr>
+
+        <section id="referencias" class="secao">
+            <h2><i class="fa-solid fa-book-bookmark"></i> Fontes e Referências Confiáveis</h2>
+            <p>Materiais consultados para a elaboração deste portal:</p>
+            <ul class="lista-referencias">
+                <li>
+                    <strong>SaferNet Brasil:</strong> Guia de Cibersegurança e Combate ao Cyberbullying. 
+                    <a href="https://new.safernet.org.br" target="_blank" rel="noopener">Acessar SaferNet</a>
+                </li>
+                <li>
+                    <strong>Ministério da Educação (MEC):</strong> Cartilha de Prevenção ao Bullying Escolar. 
+                    <a href="https://www.gov.br/mec" target="_blank" rel="noopener">Acessar Portal do MEC</a>
+                </li>
+                <li>
+                    <strong>InternetSegura.br:</strong> Dicas de segurança na internet para crianças e jovens. 
+                    <a href="https://www.internetsegura.br" target="_blank" rel="noopener">Acessar InternetSegura</a>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <button id="btn-topo" title="Voltar ao topo"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <footer>
+        <p>&copy; 2026 Portal de Apoio ao Estudante — Projeto Educacional Individual</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
