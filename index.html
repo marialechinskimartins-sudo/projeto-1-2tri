@@ -3,253 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>STARK SUPPORT - Portal do Estudante</title>
+  <title>GAMA SUPPORT - Portal de Apoio contra Bullying e Cyberbullying</title>
   
-  <style>
-    /* RESET E VARIÁVEIS DO HOMEM DE FERRO */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --bg-color: #0b0d12;
-      --panel-bg: #151922;
-      --stark-red: #c8102e;
-      --stark-gold: #ffd700;
-      --arc-cyan: #00e5ff;
-      --text-color: #e0e6ed;
-      --font-scale: 1;
-    }
-
-    /* ESTILO GERAL DA PÁGINA */
-    html, body {
-      background-color: var(--bg-color) !important;
-      color: var(--text-color) !important;
-      font-family: 'Segoe UI', Arial, sans-serif;
-      font-size: calc(16px * var(--font-scale));
-      min-height: 100vh;
-    }
-
-    /* MODO ALTO CONTRASTE */
-    body.high-contrast {
-      --bg-color: #000000;
-      --panel-bg: #111111;
-      --text-color: #ffffff;
-      --stark-gold: #ffff00;
-      --arc-cyan: #00ffff;
-    }
-
-    /* BARRA DE ACESSIBILIDADE */
-    .accessibility-bar {
-      background: #050608;
-      padding: 10px 20px;
-      text-align: right;
-      border-bottom: 2px solid var(--stark-red);
-    }
-
-    .accessibility-bar button {
-      background: transparent;
-      color: var(--stark-gold);
-      border: 1px solid var(--stark-gold);
-      padding: 6px 12px;
-      margin-left: 10px;
-      cursor: pointer;
-      border-radius: 4px;
-      font-weight: bold;
-    }
-
-    .accessibility-bar button:hover {
-      background: var(--stark-red);
-      color: #fff;
-    }
-
-    /* CABEÇALHO E MENU */
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 15px 40px;
-      background: #151922;
-      border-bottom: 3px solid var(--stark-red);
-      box-shadow: 0 0 15px rgba(200, 16, 46, 0.5);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .logo {
-      font-size: 1.4rem;
-      font-weight: bold;
-      color: var(--stark-gold);
-      letter-spacing: 2px;
-    }
-
-    nav ul {
-      display: flex;
-      list-style: none;
-      gap: 20px;
-    }
-
-    nav a {
-      color: var(--text-color);
-      text-decoration: none;
-      font-weight: bold;
-      transition: color 0.3s;
-    }
-
-    nav a:hover {
-      color: var(--stark-gold);
-    }
-
-    /* CONTEÚDO PRINCIPAL */
-    main {
-      padding: 20px;
-    }
-
-    .hero-section, .content-section {
-      padding: 30px;
-      max-width: 900px;
-      margin: 25px auto;
-      background: var(--panel-bg);
-      border-radius: 8px;
-      border-left: 5px solid var(--stark-red);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
-    }
-
-    .hero-section {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    /* REATOR ARC (DESTAQUE VISUAL) */
-    .arc-reactor-display {
-      width: 120px;
-      height: 120px;
-      min-width: 120px;
-      border-radius: 50%;
-      border: 4px solid var(--stark-gold);
-      background: radial-gradient(circle, var(--arc-cyan) 15%, #000 75%);
-      box-shadow: 0 0 20px var(--arc-cyan);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-    }
-
-    h1, h2, h3 {
-      color: var(--stark-gold);
-      margin-bottom: 15px;
-    }
-
-    .welcome-msg {
-      font-style: italic;
-      color: var(--arc-cyan);
-      border-left: 3px solid var(--arc-cyan);
-      padding-left: 12px;
-      margin: 15px 0;
-    }
-
-    /* FORMULÁRIO E BOTOES */
-    textarea {
-      width: 100%;
-      padding: 12px;
-      background: #0b0d12;
-      color: var(--text-color);
-      border: 1px solid var(--stark-red);
-      border-radius: 4px;
-      font-size: 1rem;
-      margin-top: 10px;
-    }
-
-    .stark-btn {
-      background: linear-gradient(135deg, var(--stark-red), #8b0000);
-      color: #ffffff;
-      border: 1px solid var(--stark-gold);
-      padding: 12px 24px;
-      font-weight: bold;
-      cursor: pointer;
-      margin-top: 15px;
-      border-radius: 4px;
-      text-transform: uppercase;
-    }
-
-    .stark-btn:hover {
-      box-shadow: 0 0 10px var(--stark-gold);
-    }
-
-    .resposta-box, .resultado-box {
-      margin-top: 20px;
-      padding: 15px;
-      border-radius: 4px;
-      background: rgba(0, 229, 255, 0.1);
-      border: 1px solid var(--arc-cyan);
-      color: var(--arc-cyan);
-    }
-
-    .hidden {
-      display: none;
-    }
-
-    ul.ref-list {
-      list-style: none;
-    }
-
-    ul.ref-list li {
-      margin-bottom: 10px;
-    }
-
-    ul.ref-list a {
-      color: var(--arc-cyan);
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    ul.ref-list a:hover {
-      text-decoration: underline;
-    }
-
-    /* BOTÃO VOLTAR AO TOPO */
-    #btnTop {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--stark-red);
-      color: var(--stark-gold);
-      border: 1px solid var(--stark-gold);
-      padding: 12px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 1.2rem;
-    }
-
-    footer {
-      text-align: center;
-      padding: 20px;
-      border-top: 1px solid var(--stark-red);
-      color: #888888;
-      margin-top: 40px;
-    }
-  </style>
+  <!-- Fontes do Google: Bangers (Estilo HQ Hulk) e Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- CSS Externo -->
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- BARRA DE ACESSIBILIDADE -->
+  <!-- Barra de Acessibilidade -->
   <div class="accessibility-bar">
-    <button onclick="toggleFontSize()">A+ / A- Fonte</button>
-    <button onclick="toggleDarkMode()">Modo Arc High-Contrast</button>
+    <button onclick="toggleFontSize()" title="Aumentar ou diminuir fonte"><i class="fa-solid fa-font"></i> A+ / A- Fonte</button>
+    <button onclick="toggleContrast()" title="Alternar Alto Contraste Gama"><i class="fa-solid fa-circle-half-stroke"></i> Modo Alto Contraste</button>
   </div>
 
-  <!-- MENU DE NAVEGAÇÃO -->
+  <!-- Menu de Navegação Semântico -->
   <header>
-    <div class="logo">⚛️ STARK SUPPORT</div>
+    <div class="logo">
+      <i class="fa-solid fa-fist-raised gamma-icon"></i> GAMA SUPPORT
+    </div>
     <nav>
       <ul>
         <li><a href="#inicio">Início</a></li>
-        <li><a href="#escuta">Escuta</a></li>
+        <li><a href="#escuta">Portal de Escuta</a></li>
         <li><a href="#quiz">Quiz Protocol</a></li>
         <li><a href="#referencias">Referencias</a></li>
       </ul>
@@ -257,164 +40,121 @@
   </header>
 
   <main>
-    <!-- 1. PÁGINA INICIAL -->
+    <!-- 1. Página Inicial -->
     <section id="inicio" class="hero-section">
-      <div>
-        <h1>PORTAL DE APOIO AO ESTUDANTE</h1>
+      <div class="hero-content">
+        <span class="badge-gama">FORÇA & EMPATIA NO AMBIENTE ESCOLAR</span>
+        <h1>TRANSFORME RAIVA EM FORÇA POSITIVA</h1>
         <p class="welcome-msg">
-          "Assim como uma armadura protege seu usuário, a informação e o respeito protegem nossa comunidade digital."
+          "A verdadeira força não está em esmagar os outros, mas em usar sua voz e apoio para proteger quem precisa."
         </p>
         <p>
-          Bem-vindo ao Portal de Apoio ao Estudante. Aqui você encontrará orientação, empatia e apoio sobre cyberbullying, segurança online e convivência respeitosa no ambiente escolar.
+          Bem-vindo ao <strong>Portal Gama Support</strong>. Este é um ambiente virtual dedicado ao combate ao <strong>Bullying e Cyberbullying</strong>. Aqui você encontrará orientação, empatia e a certeza de que nunca está sozinho na escola ou na rede.
         </p>
       </div>
-      <div class="arc-reactor-display">⚛️</div>
-    </section>
 
-    <!-- 2. PORTAL DE ESCUTA -->
-    <section id="escuta" class="content-section">
-      <h2>🎧 Portal de Escuta S.I.M.U.L.A.D.O.</h2>
-      <p>Este é um espaço seguro para você desabafar. (Nenhuma informação será armazenada).</p>
-      
-      <form id="escutaForm" onsubmit="enviarDesabafo(event)">
-        <textarea id="mensagem" rows="5" placeholder="Digite aqui o que você está sentindo..." required></textarea>
-        <button type="submit" class="stark-btn">Enviar Mensagem</button>
-      </form>
-
-      <div id="respostaEscuta" class="resposta-box hidden"></div>
-
-      <div style="margin-top: 25px;">
-        <h3>🛡️ Onde buscar ajuda real:</h3>
-        <ul style="margin-left: 20px; margin-top: 10px;">
-          <li><strong>Na Escola:</strong> Procure orientadores pedagógicos, professores ou a direção.</li>
-          <li><strong>Em Casa:</strong> Converse abertamente com seus pais ou responsáveis de confiança.</li>
-          <li><strong>Canais Oficiais:</strong> Ligue 100 (Direitos Humanos) ou acesse a <a href="https://new.safernet.org.br" target="_blank" style="color:var(--arc-cyan);">SaferNet Brasil</a>.</li>
-        </ul>
+      <!-- Carrossel / Imagem de Destaque Hulk Theme -->
+      <div class="carousel-container">
+        <div class="carousel-slide active">
+          <div class="reactor-gama">
+            <i class="fa-solid fa-shield-cat"></i>
+          </div>
+          <p class="slide-caption">Proteção Digital & Respeito</p>
+        </div>
       </div>
     </section>
 
-    <!-- 3. QUIZ INTERATIVO -->
+    <!-- 2. Portal de Escuta -->
+    <section id="escuta" class="content-section">
+      <h2><i class="fa-solid fa-comments-radiation"></i> Portal de Escuta S.I.M.U.L.A.D.O.</h2>
+      <p class="section-desc">Um espaço seguro e confidencial para canalizar suas emoções e desabafar. Nenhuma informação será salva.</p>
+      
+      <div class="escuta-box">
+        <form id="escutaForm" onsubmit="processarDesabafo(event)">
+          <label for="desabafoInput">Escreva aqui seu desabafo ou situação enfrentada na escola/internet:</label>
+          <textarea id="desabafoInput" rows="5" placeholder="Solte o que está te sufocando... Estamos aqui para ouvir." required></textarea>
+          <button type="submit" class="hulk-btn"><i class="fa-solid fa-bolt"></i> Enviar Desabafo</button>
+        </form>
+
+        <div id="respostaEscuta" class="resposta-box hidden"></div>
+      </div>
+
+      <!-- Orientações de Apoio -->
+      <div class="orientacoes-grid">
+        <h3><i class="fa-solid fa-hands-holding-child"></i> Quem procurar na hora da pressão:</h3>
+        <div class="cards-apoio">
+          <div class="card-item">
+            <i class="fa-solid fa-chalkboard-user"></i>
+            <h4>Professores e Pedagogos</h4>
+            <p>Eles estão prontos para intervir diretamente na sala e mediarem conflitos com acolhimento.</p>
+          </div>
+          <div class="card-item">
+            <i class="fa-solid fa-school-flag"></i>
+            <h4>Direção Escolar</h4>
+            <p>Responsável por aplicar as regras de convivência e garantir um ambiente seguro para todos.</p>
+          </div>
+          <div class="card-item">
+            <i class="fa-solid fa-people-roof"></i>
+            <h4>Familiares e Responsáveis</h4>
+            <p>Sua base de apoio. Nunca guarde o sofrimento sozinho; converse com quem cuida de você.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Quiz Interativo (8 Perguntas) -->
     <section id="quiz" class="content-section">
-      <h2>🧠 Quiz Protocol: Segurança & Respeito</h2>
+      <h2><i class="fa-solid fa-brain"></i> Quiz Protocol: 8 Testes de Força Mental</h2>
+      <p class="section-desc">Teste seus conhecimentos sobre como agir contra o bullying e o cyberbullying.</p>
+      
       <div id="quizContainer"></div>
-      <button id="btnQuiz" onclick="verificarQuiz()" class="stark-btn">Avaliar Respostas</button>
+      
+      <button id="btnAvaliarQuiz" onclick="avaliarQuiz()" class="hulk-btn">
+        <i class="fa-solid fa-square-check"></i> Avaliar Minhas Respostas
+      </button>
+
       <div id="resultadoQuiz" class="resultado-box hidden"></div>
     </section>
 
-    <!-- 4. PÁGINA DE REFERÊNCIAS -->
+    <!-- 4. Página de Referências -->
     <section id="referencias" class="content-section">
-      <h2>📚 Base de Dados & Referências</h2>
+      <h2><i class="fa-solid fa-bookmark"></i> Base de Dados & Fontes Confiáveis</h2>
+      <p>Pesquisa estruturada com base em diretrizes oficiais de proteção à infância e juventude:</p>
+      
       <ul class="ref-list">
-        <li>🔗 <a href="https://www.gov.br/mdh/pt-br" target="_blank">Ministério dos Direitos Humanos e da Cidadania (Gov.br)</a></li>
-        <li>🔗 <a href="https://new.safernet.org.br/" target="_blank">SaferNet Brasil – Prevenção a Crimes Cibernéticos</a></li>
-        <li>🔗 <a href="https://www.unicef.org/brazil/cyberbullying-o-que-e-e-como-parar" target="_blank">UNICEF – Guia de Enfrentamento ao Cyberbullying</a></li>
+        <li>
+          <a href="https://new.safernet.org.br/" target="_blank">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> SaferNet Brasil – Canal de Ajuda e Combate a Crimes Cibernéticos
+          </a>
+        </li>
+        <li>
+          <a href="https://www.gov.br/mdh/pt-br" target="_blank">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Ministério dos Direitos Humanos e da Cidadania (Disque 100)
+          </a>
+        </li>
+        <li>
+          <a href="https://www.unicef.org/brazil/cyberbullying-o-que-e-e-como-parar" target="_blank">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> UNICEF Brasil – Guia Completo: O que é o Cyberbullying e como pará-lo
+          </a>
+        </li>
+        <li>
+          <a href="https://www.gov.br/mec/pt-br" target="_blank">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Ministério da Educação (MEC) – Programa de Combate à Intimidação Sistemática (Bullying)
+          </a>
+        </li>
       </ul>
     </section>
   </main>
 
-  <button id="btnTop" onclick="scrollToTop()">⬆️</button>
+  <!-- Botão Voltar ao Topo -->
+  <button id="btnTop" onclick="scrollToTop()" title="Voltar ao topo"><i class="fa-solid fa-angles-up"></i></button>
 
+  <!-- Rodapé -->
   <footer>
-    <p>STARK SUPPORT &copy; 2026 - Projeto Escolar de Apoio ao Estudante</p>
+    <p>GAMA SUPPORT &copy; 2026 - Projeto Escolar de Apoio ao Estudante | Tema Hulk</p>
   </footer>
 
-  <!-- JAVASCRIPT -->
-  <script>
-    let currentScale = 1;
-
-    function toggleFontSize() {
-      currentScale = currentScale === 1 ? 1.15 : 1;
-      document.documentElement.style.setProperty('--font-scale', currentScale);
-    }
-
-    function toggleDarkMode() {
-      document.body.classList.toggle('high-contrast');
-    }
-
-    function scrollToTop() {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function enviarDesabafo(event) {
-      event.preventDefault();
-      const respostaDiv = document.getElementById('respostaEscuta');
-      const mensagensMotivacionais = [
-        "Sua voz importa. O primeiro passo para resolver um problema é não guardá-lo para si.",
-        "Lembre-se: Você não está sozinho. Existem pessoas na escola e em casa prontas para apoiar você.",
-        "Coragem não é a ausência de medo, mas a decisão de que algo é mais importante que o medo."
-      ];
-      
-      const fraseAleatoria = mensagensMotivacionais[Math.floor(Math.random() * mensagensMotivacionais.length)];
-      
-      respostaDiv.innerHTML = `
-        <p><strong>✅ Mensagem Recebida pelo Protocolo S.I.M.U.L.A.D.O.</strong></p>
-        <p>"${fraseAleatoria}"</p>
-        <br><small>*Aviso: Nenhuma informação digitada foi armazenada no sistema.</small>
-      `;
-      respostaDiv.classList.remove('hidden');
-      document.getElementById('escutaForm').reset();
-    }
-
-    const perguntasQuiz = [
-      {
-        q: "1. Divulgar fotos embaraçosas ou segredos de alguém em redes sociais sem autorização é:",
-        opts: ["Uma brincadeira normal de internet", "Cyberbullying e violação de privacidade", "Estratégia para ganhar seguidores"],
-        ans: 1
-      },
-      {
-        q: "2. Qual destas opções é a senha mais segura contra invasões?",
-        opts: ["12345678", "nome123", "St4rk#2026!Sec"],
-        ans: 2
-      },
-      {
-        q: "3. Se você presenciar um colega sendo atacado virtualmente em um grupo, o ideal é:",
-        opts: ["Incentivar os ataques", "Não apoiar a agressão e reportar aos moderadores/escola", "Compartilhar com outros grupos"],
-        ans: 1
-      },
-      {
-        q: "4. A atitude de respeitar opiniões e características diferentes no ambiente escolar demonstra:",
-        opts: ["Fraqueza de posicionamento", "Empatia e maturidade cidadã", "Perda de tempo"],
-        ans: 1
-      },
-      {
-        q: "5. O que fazer se um desconhecido pedir informações pessoais ou fotos suas em jogos ou redes?",
-        opts: ["Enviar imediatamente", "Bloquear, não enviar nada e avisar um adulto de confiança", "Marcar um encontro presencial"],
-        ans: 1
-      }
-    ];
-
-    function carregarQuiz() {
-      const container = document.getElementById('quizContainer');
-      container.innerHTML = '';
-      
-      perguntasQuiz.forEach((p, idx) => {
-        const qDiv = document.createElement('div');
-        qDiv.style.marginBottom = '15px';
-        qDiv.innerHTML = `<p style="color:var(--stark-gold); font-weight:bold;">${p.q}</p>` + 
-          p.opts.map((opt, i) => `
-            <label style="display:block; margin: 6px 0; cursor:pointer;">
-              <input type="radio" name="q${idx}" value="${i}"> ${opt}
-            </label>
-          `).join('');
-        container.appendChild(qDiv);
-      });
-    }
-
-    function verificarQuiz() {
-      let acertos = 0;
-      perguntasQuiz.forEach((p, idx) => {
-        const selected = document.querySelector(`input[name="q${idx}"]:checked`);
-        if (selected && parseInt(selected.value) === p.ans) {
-          acertos++;
-        }
-      });
-
-      const resDiv = document.getElementById('resultadoQuiz');
-      resDiv.innerHTML = `<p><strong>Diagnóstico do Quiz:</strong> Você acertou ${acertos} de ${perguntasQuiz.length} perguntas.</p>`;
-      resDiv.classList.remove('hidden');
-    }
-
-    document.addEventListener('DOMContentLoaded', carregarQuiz);
-  </script>
+  <!-- JavaScript Externo -->
+  <script src="script.js"></script>
 </body>
 </html>
