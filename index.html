@@ -1,147 +1,104 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal Palácio Cor-de-Rosa | Apoio ao Estudante</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STARK SUPPORT - Portal de Apoio ao Estudante</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
 
-    <header>
-        <div class="logo">
-            <h1>🌀 Portal Coraline</h1>
-            <p>Espaço de Escuta & Empatia Estudantil</p>
-        </div>
-        <nav>
-            <ul>
-                <li><a href="#inicio">Início</a></li>
-                <li><a href="#escuta">Portal de Escuta</a></li>
-                <li><a href="#quiz">Quiz (7 Questões)</a></li>
-                <li><a href="#referencias">Referências</a></li>
-            </ul>
-        </nav>
-        <div class="acessibilidade">
-            <button id="btn-fonte" title="Aumentar Fonte">A+</button>
-            <button id="btn-constraste" title="Alto Contraste">◐ Modos</button>
-        </div>
-    </header>
+  <!-- Menu de Acessibilidade -->
+  <div class="accessibility-bar">
+    <button onclick="toggleFontSize()"> A+ / A- Fonte</button>
+    <button onclick="toggleDarkMode()"> Modo Arc High-Contrast</button>
+  </div>
 
-    <main>
-        <!-- PÁGINA INICIAL -->
-        <section id="inicio" class="card">
-            <h2>Bem-vindo ao Portal de Apoio ao Estudante</h2>
-            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=800" alt="Caminho misterioso e acolhedor simbolizando a jornada do estudante" class="img-destaque">
-            <div class="mensagem-acolhimento">
-                <p>"Não troque seus olhos por botões de silêncio. Por mais escuro que o túnel pareça, você nunca está sozinho."</p>
-                <p>Aqui você encontrará orientações sobre segurança digital, combate ao bullying, apoio emocional e recursos para superar situações difíceis no ambiente escolar.</p>
-            </div>
-        </section>
+  <!-- Menu de Navegação -->
+  <header>
+    <div class="logo">
+      <i class="fa-solid fa-atom arc-reactor-icon"></i> STARK SUPPORT
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#escuta">Portal de Escuta</a></li>
+        <li><a href="#quiz">Quiz Protocol</a></li>
+        <li><a href="#referencias">Referências</a></li>
+      </ul>
+    </nav>
+  </header>
 
-        <!-- PORTAL DE ESCUTA -->
-        <section id="escuta" class="card">
-            <h2>Porta Secreta: Espaço de Escuta</h2>
-            <p>Precisa desabafar? Escreva abaixo o que está sentindo. Este é um espaço simulado e seguro: nenhuma informação será gravada ou enviada.</p>
-            
-            <form id="form-escuta">
-                <label for="desabafo">Seu desabafo (Simulação totalmente anônima):</label>
-                <textarea id="desabafo" rows="5" placeholder="Escreva aqui como foi seu dia ou o que tem te preocupado..." required></textarea>
-                <button type="submit" class="btn-principal">Enviar Desabafo</button>
-            </form>
+  <main>
+    <!-- 1. Página Inicial -->
+    <section id="inicio" class="hero-section">
+      <div class="hero-content">
+        <h1>PORTAL DE APOIO AO ESTUDANTE</h1>
+        <p class="welcome-msg">
+          "Assim como uma armadura protege seu usuário, a informação e o respeito protegem nossa comunidade digital."
+        </p>
+        <p>
+          Bem-vindo ao Portal de Apoio ao Estudante. Aqui você encontrará orientação, empatia e apoio sobre cyberbullying, segurança online e convivência respeitosa no ambiente escolar.
+        </p>
+      </div>
+      <div class="hero-image">
+        <div class="arc-reactor-display"></div>
+      </div>
+    </section>
 
-            <div id="resposta-escuta" class="mensagem-resposta escondido"></div>
+    <!-- 2. Portal de Escuta -->
+    <section id="escuta" class="content-section">
+      <h2><i class="fa-solid fa-headset"></i> Portal de Escuta S.I.M.U.L.A.D.O.</h2>
+      <p class="section-desc">Este é um espaço seguro e confidencial para você desabafar. (Nenhum dado será salvo).</p>
+      
+      <div class="escuta-container">
+        <form id="escutaForm" onsubmit="enviarDesabafo(event)">
+          <label for="mensagem">Escreva seu desabafo ou situação enfrentada:</label>
+          <textarea id="mensagem" rows="5" placeholder="Digite aqui o que você está sentindo..." required></textarea>
+          <button type="submit" class="stark-btn">Enviar Mensagem</button>
+        </form>
 
-            <div class="orientacoes-ajuda">
-                <h3>👥 Procurando Ajuda na Vida Real</h3>
-                <ul>
-                    <li><strong>Na Escola:</strong> Procure a equipe pedagógica, direção ou seu professor de confiança.</li>
-                    <li><strong>Em Casa:</strong> Converse com seus pais, responsáveis ou um familiar acolhedor.</li>
-                    <li><strong>Apoio Emocional Gratuito:</strong> Ligue <strong>188 (CVV)</strong> para atendimento 24h sigiloso.</li>
-                    <li><strong>Denúncias Virtuais:</strong> Acesse o portal da <a href="https://new.safernet.org.br" target="_blank">SaferNet Brasil</a>.</li>
-                </ul>
-            </div>
-        </section>
+        <div id="respostaEscuta" class="resposta-box hidden"></div>
+      </div>
 
-        <!-- QUIZ INTERATIVO -->
-        <section id="quiz" class="card">
-            <h2>Desafio do Gato Preto: Quiz Interativo</h2>
-            <p>Teste seus conhecimentos sobre convivência escolar, segurança na rede e saúde emocional.</p>
+      <div class="orientacoes-box">
+        <h3><i class="fa-solid fa-shield-halved"></i> Onde buscar ajuda real:</h3>
+        <ul>
+          <li><strong>Na Escola:</strong> Procure orientadores pedagógicos, professores ou a direção.</li>
+          <li><strong>Em Casa:</strong> Converse abertamente com seus pais ou responsáveis de confiança.</li>
+          <li><strong>Canais Oficiais:</strong> Ligue 100 (Direitos Humanos) ou acesse <a href="https://new.safernet.org.br" target="_blank">SaferNet Brasil</a>.</li>
+        </ul>
+      </div>
+    </section>
 
-            <form id="form-quiz">
-                <div class="questao">
-                    <p><strong>1. No "Outro Mundo", promessas fáceis escondiam perigos. Na internet, se alguém pede seus dados em troca de vantagens:</strong></p>
-                    <label><input type="radio" name="q1" value="A"> Aceito e guardo segredo.</label><br>
-                    <label><input type="radio" name="q1" value="B"> Desconfio, não envio dados e aviso um adulto de confiança.</label><br>
-                    <label><input type="radio" name="q1" value="C"> Envio fotos sem mostrar meu rosto.</label>
-                </div>
+    <!-- 3. Quiz Interativo -->
+    <section id="quiz" class="content-section">
+      <h2><i class="fa-solid fa-brain"></i> Quiz Protocol: Segurança & Respeito</h2>
+      <div id="quizContainer">
+        <!-- Perguntas injetadas via JS -->
+      </div>
+      <button id="btnQuiz" onclick="verificarQuiz()" class="stark-btn">Avaliar Respostas</button>
+      <div id="resultadoQuiz" class="resultado-box hidden"></div>
+    </section>
 
-                <div class="questao">
-                    <p><strong>2. Costurar botões nos olhos significa perder a própria voz. Exigir que alguém mude quem é para ser aceite é:</strong></p>
-                    <label><input type="radio" name="q2" value="A"> Brincadeira normal de grupo.</label><br>
-                    <label><input type="radio" name="q2" value="B"> Pressão social e bullying moral.</label><br>
-                    <label><input type="radio" name="q2" value="C"> Sinal de consideração.</label>
-                </div>
+    <!-- 4. Página de Referências -->
+    <section id="referencias" class="content-section">
+      <h2><i class="fa-solid fa-book-bookmark"></i> Base de Dados & Referências</h2>
+      <ul class="ref-list">
+        <li><a href="https://www.gov.br/mdh/pt-br" target="_blank"><i class="fa-solid fa-link"></i> Ministério dos Direitos Humanos e da Cidadania (Gov.br)</a></li>
+        <li><a href="https://new.safernet.org.br/" target="_blank"><i class="fa-solid fa-link"></i> SaferNet Brasil – Prevenção a Crimes Cibernéticos</a></li>
+        <li><a href="https://www.unicef.org/brazil/cyberbullying-o-que-e-e-como-parar" target="_blank"><i class="fa-solid fa-link"></i> UNICEF – Guia de Enfrentamento ao Cyberbullying</a></li>
+      </ul>
+    </section>
+  </main>
 
-                <div class="questao">
-                    <p><strong>3. Ao ver um colega ser ridicularizado em grupos de conversa da turma, você deve:</strong></p>
-                    <label><input type="radio" name="q3" value="A"> Ignorar para não virar alvo.</label><br>
-                    <label><input type="radio" name="q3" value="B"> Apoiar o colega, denunciar o ataque e acolhê-lo.</label><br>
-                    <label><input type="radio" name="q3" value="C"> Repassar para outros rirem.</label>
-                </div>
+  <button id="btnTop" onclick="scrollToTop()"><i class="fa-solid fa-arrow-up"></i></button>
 
-                <div class="questao">
-                    <p><strong>4. Quem faz parte da sua "rede de apoio" confiável diante de um problema sério?</strong></p>
-                    <label><input type="radio" name="q4" value="A"> Perfis anônimos em redes sociais.</label><br>
-                    <label><input type="radio" name="q4" value="B"> Pedagogo, professores, família e serviços como o CVV (188).</label><br>
-                    <label><input type="radio" name="q4" value="C"> Deve-se guardar tudo sozinho.</label>
-                </div>
+  <footer>
+    <p>STARK SUPPORT &copy; 2026 - Projeto Escolar de Apoio ao Estudante</p>
+  </footer>
 
-                <div class="questao">
-                    <p><strong>5. Como identificar atitudes manipuladoras ou tóxicas entre colegas?</strong></p>
-                    <label><input type="radio" name="q5" value="A"> Quando fazem você se sentir culpado por ter outras amizades.</label><br>
-                    <label><input type="radio" name="q5" value="B"> Quando te ajudam nas tarefas escolares.</label><br>
-                    <label><input type="radio" name="q5" value="C"> Quando te convidam para trabalhos em grupo.</label>
-                </div>
-
-                <div class="questao">
-                    <p><strong>6. A porta para o seu mundo digital precisa de uma chave forte. Qual senha é ideal?</strong></p>
-                    <label><input type="radio" name="q6" value="A"> coraline123</label><br>
-                    <label><input type="radio" name="q6" value="B"> 12345678</label><br>
-                    <label><input type="radio" name="q6" value="C"> C0r@l1n3#2026!</label>
-                </div>
-
-                <div class="questao">
-                    <p><strong>7. Ter coragem no ambiente escolar significa:</strong></p>
-                    <label><input type="radio" name="q7" value="A"> Defender quem sofre injustiças e promover o respeito à diversidade.</label><br>
-                    <label><input type="radio" name="q7" value="B"> Rir de piadas preconceituosas.</label><br>
-                    <label><input type="radio" name="q7" value="C"> Chamar colegas vulneráveis de dramáticos.</label>
-                </div>
-
-                <button type="button" onclick="calcularQuiz()" class="btn-principal">Verificar Pontuação</button>
-            </form>
-
-            <div id="resultado-quiz" class="mensagem-resposta escondido"></div>
-        </section>
-
-        <!-- PÁGINA DE REFERÊNCIAS -->
-        <section id="referencias" class="card">
-            <h2>Referências & Fontes Consultadas</h2>
-            <p>Informações baseadas em materiais educativos de instituições oficiais:</p>
-            <ul>
-                <li><a href="https://www.gov.br/mec/pt-br" target="_blank">Ministério da Educação (MEC) – Cartilha de Combate ao Bullying</a></li>
-                <li><a href="https://www.cvv.org.br" target="_blank">Centro de Valorização da Vida (CVV) – Apoio Emocional</a></li>
-                <li><a href="https://www.safernet.org.br" target="_blank">SaferNet Brasil – Cidadania e Segurança Digital</a></li>
-                <li><a href="https://www.unicef.org/brazil/" target="_blank">UNICEF Brasil – Proteção à Infância e Adolescência</a></li>
-            </ul>
-        </section>
-    </main>
-
-    <footer>
-        <p>&copy; 2026 Portal de Apoio Estudantil - Inspirado no Universo de Coraline</p>
-        <button id="btn-topo" onclick="voltarAoTopo()">⬆ Voltar ao Topo</button>
-    </footer>
-
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
